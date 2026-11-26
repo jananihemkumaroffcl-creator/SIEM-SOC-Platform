@@ -1,0 +1,16 @@
+title: Failed SSH Login for Root Account
+id: siem-sigma-0006
+status: stable
+description: Repeated attempts to authenticate as root over SSH.
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    event_type: auth_failure
+    user: root
+  condition: selection
+level: low
+tags:
+  - attack.credential_access
+  - attack.t1110

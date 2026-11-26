@@ -1,0 +1,18 @@
+title: SQL Injection Payload in Request URL
+id: siem-sigma-0001
+status: stable
+description: Request path contains common SQL injection payloads.
+logsource:
+  category: webserver
+detection:
+  selection:
+    path|contains:
+      - 'union select'
+      - 'or 1=1'
+      - "' or '1'='1"
+      - 'information_schema'
+  condition: selection
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190

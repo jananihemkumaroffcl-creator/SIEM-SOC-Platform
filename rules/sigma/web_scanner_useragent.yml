@@ -1,0 +1,22 @@
+title: Offensive Security Tool User-Agent
+id: siem-sigma-0002
+status: stable
+description: User-Agent matches well known vulnerability scanners / exploitation tools.
+logsource:
+  category: webserver
+detection:
+  selection:
+    user_agent|contains:
+      - 'sqlmap'
+      - 'nikto'
+      - 'nmap'
+      - 'masscan'
+      - 'gobuster'
+      - 'dirbuster'
+      - 'wfuzz'
+      - 'hydra'
+  condition: selection
+level: medium
+tags:
+  - attack.reconnaissance
+  - attack.t1595

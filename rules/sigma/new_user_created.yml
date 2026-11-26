@@ -1,0 +1,15 @@
+title: New Local User Account Created
+id: siem-sigma-0005
+status: experimental
+description: A new local account was created (possible persistence).
+logsource:
+  product: linux
+  service: useradd
+detection:
+  selection:
+    event_type: user_created
+  condition: selection
+level: high
+tags:
+  - attack.persistence
+  - attack.t1136

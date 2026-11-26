@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: siem
+      POSTGRES_PASSWORD: siem
+      POSTGRES_DB: siem
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U siem"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      SIEM_DB_URL: postgresql+psycopg2://siem:siem@db:5432/siem
+      SIEM_GENERATE: "1"            # set to 0 and mount real logs to analyse your own data
+      SIEM_LOG_DIR: /app/data/sample
+      # SIEM_WEBHOOK_URL: https://hooks.slack.com/services/XXX
+    ports: ["8501:8501"]
+    volumes:
+      - ./data:/app/data
+      # - /var/ossec/logs/alerts:/logs/wazuh:ro   # Wazuh manager alerts (then SIEM_LOG_DIR=/logs/wazuh)
+
+volumes:
+  pgdata:

@@ -1,0 +1,19 @@
+title: Interactive Root Shell via sudo
+id: siem-sigma-0004
+status: stable
+description: A user spawned a root shell with sudo.
+logsource:
+  product: linux
+  service: sudo
+detection:
+  selection:
+    event_type: privilege_escalation
+    command|contains:
+      - '/bin/bash'
+      - '/bin/sh'
+      - 'su -'
+  condition: selection
+level: high
+tags:
+  - attack.privilege_escalation
+  - attack.t1548

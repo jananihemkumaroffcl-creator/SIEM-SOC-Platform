@@ -1,0 +1,21 @@
+title: Access to Sensitive Files via Web Request
+id: siem-sigma-0003
+status: stable
+description: Request targets configuration, credential or system files.
+logsource:
+  category: webserver
+detection:
+  selection:
+    path|contains:
+      - '/etc/passwd'
+      - '/.env'
+      - '/.git/config'
+      - 'wp-config'
+      - 'id_rsa'
+  filter_static:
+    http_status: 304
+  condition: selection and not filter_static
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190
